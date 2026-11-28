@@ -1,0 +1,33 @@
+NEM.DE: 1275 daily bars 2021-11-29 -> 2026-11-27
+Model: NeoQuasar/Kronos-small + Kronos-Tokenizer-base on cpu, context 400 bars
+
+=== Walk-forward: last 8 non-overlapping 20-day windows, 50 paths each ===
+origin       last close  P(up)      p10      p50      p90     real  up?  in band
+2026-04-16        62.38   1.00    72.03    78.75    83.74    59.31   no       no
+2026-05-15        59.31   1.00    66.08    69.98    75.68    56.30   no       no
+2026-06-12        56.30   1.00    61.82    66.15    72.04    56.20   no       no
+2026-07-10        56.20   0.96    58.26    61.43    67.01    60.60  yes      yes
+2026-08-07        60.60   0.34    55.46    59.82    66.05    63.20  yes      yes
+2026-09-04        63.20   0.24    56.54    60.55    65.33    61.45   no      yes
+2026-10-02        61.45   0.22    54.20    59.76    62.81    74.80  yes       no
+2026-10-30        74.80   0.24    64.20    70.99    77.83    55.85   no       no
+
+Brier score P(up): 0.5201   (coin flip = 0.2500, lower is better)
+Verdict: DID NOT BEAT the coin flip (skill score -108.0%)
+Direction hit rate (P(up)>0.5): 38% (3/8)
+Real price inside p10-p90: 38% (3/8), target ~80%
+
+=== Forecast: 200 paths, 20 trading days from 2026-11-27 ===
+Last close        : 55.85 EUR (2026-11-27)
+Horizon end       : 2026-12-25
+P(up)             : 0.810   P(down): 0.190
+Final price p10   : 54.35  (-2.7%)
+Final price p50   : 59.14  (+5.9%)
+Final price p90   : 65.34  (+17.0%)
+Target +5% (58.64) hit first: 56.0%
+Stop   -5% (53.06) hit first: 43.5%
+Neither within 20 days          : 0.5%
+(sampling took 787s)
+Plot saved to results/nemetschek_kronos.png
+
+Not investment advice. Closes-only first-hit logic; walk-forward sample is small (8 windows).

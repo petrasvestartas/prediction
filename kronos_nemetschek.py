@@ -35,14 +35,14 @@ RESULTS = os.path.join(HERE, "results")
 LOG_PATH = os.path.join(RESULTS, "nemetschek.txt")
 PLOT_PATH = os.path.join(RESULTS, "nemetschek_kronos.png")
 
-os.makedirs(RESULTS, exist_ok=True)
-_log = open(LOG_PATH, "w")
+_log = None
 
 
 def log(msg=""):
     print(msg, flush=True)
-    _log.write(msg + "\n")
-    _log.flush()
+    if _log is not None:
+        _log.write(msg + "\n")
+        _log.flush()
 
 
 def load_data():
@@ -207,6 +207,9 @@ def plot(df, closes, y_idx, s, wf):
 
 
 def main():
+    global _log
+    os.makedirs(RESULTS, exist_ok=True)
+    _log = open(LOG_PATH, "w")
     torch.manual_seed(SEED)
     np.random.seed(SEED)
     df = load_data()
